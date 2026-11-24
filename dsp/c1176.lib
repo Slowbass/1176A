@@ -1,0 +1,106 @@
+// Briques communes aux simulations de 1176 (limiteur à transistor FET, UREI / Universal Audio, 1967-).
+//
+// Chaîne d'un canal (tensions en volts crête, 0 dBFS = +22 dBu, comme les autres plugins d'Ali) :
+//   entrée (transfo UTC O-12 + atténuateur en T pour le Rev A ; inverseur IC / XFMR pour le LN)
+//   -> bouton INPUT (atténuateur) -> FET 2N5457 / BF245 monté en résistance variable (réduction de gain)
+//   -> préampli -> bouton OUTPUT -> ampli de ligne (classe A au Rev A, push-pull au LN)
+//   -> transfo de sortie (Cinemag CM-96731 au Rev A, Lundahl LL5402 au LN).
+// Détection : le 1176 est un compresseur à contre-réaction (la détection est prise après le FET, avant OUTPUT :
+// le bouton OUTPUT ne change donc pas la compression). On vise directement la courbe d'équilibre de la boucle
+// (même courbe statique), avec un redresseur crête instantané : l'ondulation de la commande sur les graves
+// aux réglages rapides (la « distorsion de 1176 ») apparaît donc d'elle-même.
+//
+// Temps d'après les valeurs du schéma (potentiomètres linéaires, R77 25 k + R76 470 ohms pour l'attaque,
+// R78 5 M + R79 270 k pour le relâchement) recalés sur la notice UREI : attaque 20 µs (7) à 800 µs (1),
+// relâchement 50 ms (7) à 1,1 s (1).
+
+import("stdfaust.lib");
+
+SR = ma.SR;
+T = 1.0 / SR;
+VREF = 0.7746 * sqrt(2.0) * pow(10.0, 22.0 / 20.0);   // volts crête pour 0 dBFS (+22 dBu)
+PKSIN = 0.7746 * sqrt(2.0);                            // crête d'un sinus à 0 dBu
+
+db2lin(d) = pow(10.0, d / 20.0);
+lin2db(x) = 20.0 * log10(max(x, 1e-12));
+sgn(x) = (x > 0) - (x < 0);
+borne(a, b, x) = max(a, min(b, x));
+
+// Potentiomètres INPUT / OUTPUT : logarithmiques (courbe « A », 10 % de la tension à mi-course).
+KPOT = 2.0 * log(9.0);
+potA(p) = (exp(KPOT * p) - 1.0) / (exp(KPOT) - 1.0);    // p de 0 à 1
+niveau(pos) = potA(borne(0.0, 10.0, pos) / 10.0) : si.smoo;
+
+// Temps (secondes) en fonction de la graduation 1 à 7
+tAttaque(k) = 20e-6 * (1.0 + 23.0 * (7.0 - borne(1.0, 7.0, k)) / 6.0);
+tRelache(k) = 0.068 * (1.0 + 21.0 * (7.0 - borne(1.0, 7.0, k)) / 6.0);
+
+// Rapport : 0 = 4:1, 1 = 8:1, 2 = 12:1, 3 = 20:1, 4 = tous les boutons enfoncés (« SPANK » / « ALL »).
+// Le seuil monte un peu avec le rapport (comme sur l'appareil), le genou durcit.
+// Seuils exprimés en dBu après le bouton INPUT (INPUT à 10 : seuil à -26 dBu en 4:1).
+ratioDe(i) = ba.selectn(5, i, 4.0, 8.0, 12.0, 20.0, 20.0);
+seuilDe(i) = ba.selectn(5, i, -26.0, -24.0, -22.0, -20.0, -30.0);
+genouDe(i) = ba.selectn(5, i, 10.0, 8.0, 6.0, 4.0, 6.0);
+genou(K, o) = select2(o > K / 2.0, select2(o > 0.0 - K / 2.0, 0.0, (o + K / 2.0) ^ 2 / (2.0 * K)), o);
+
+// Réduction visée (dB) pour un niveau crête lvl (volts) au FET.
+// Tous boutons enfoncés : la polarisation se décale, la compression « dépasse » (la sortie redescend
+// quand l'entrée monte au-delà de 8 dB de dépassement), d'où le son écrasé caractéristique.
+cible(i, lvl) = min(gr, 40.0)
+with {
+  over = lin2db(lvl / PKSIN) - seuilDe(i);
+  spank = (i > 3.5);
+  gr = (1.0 - 1.0 / ratioDe(i)) * genou(genouDe(i), over) + spank * 0.35 * max(over - 8.0, 0.0);
+};
+
+// Lissage de la commande (dB) : attaque et relâchement exponentiels, comme la charge du condensateur.
+lisse(kA, kR, c) = step ~ _
+with { step(g) = select2(c > g, g + kR * (c - g), g + kA * (c - g)); };
+coefDe(t) = 1.0 - exp(-1.0 / (t * SR));
+
+// FET en résistance variable : harmonique 2 qui augmente avec la réduction de gain.
+// a : ~0,3 % à 10 dB de réduction au LN (contre-réaction drain-grille), deux fois plus au Rev A,
+// trois fois plus tous boutons enfoncés.
+fet(a, g, v) = y + a * (1.0 - gl) * y * y
+with { gl = db2lin(0.0 - g); y = v * gl; };
+
+// Transformateurs : modèle en flux (inductance non linéaire + petite hystérésis), repris du UREI 175B / ONE LA.
+trafoFlux(alpha, g, dg, zm, sig) = step ~ (_, _) : (!, !, _)
+with {
+  step(phi, z, v) = nphi, nz, (nphi - phi) / T
+  with {
+    pp = phi + T * v;
+    d1 = dg(pp);
+    nphi = (phi + T * v - T * alpha * (g(pp) - d1 * pp + z)) / (1.0 + T * alpha * d1);
+    d = nphi - phi;
+    nz = max(0.0 - zm, min(zm, z + sig * d * (1.0 - sgn(d) * z / zm)));
+  };
+};
+trafo(fbas, ps, sig, v) = v : trafoFlux(2.0 * ma.PI * fbas, g, dg, 0.05 * ps, sig)
+with {
+  g(p) = p + p * pow(p / ps, 4.0);
+  dg(p) = 1.0 + 5.0 * pow(p / ps, 4.0);
+};
+// UTC O-12 (ou Altran C-3837-1, Cinemag équivalent) en entrée : sature vers +20 dBu à 20 Hz
+trafoEntree(v) = trafo(1.5, 0.07, 0.10, v);
+// Sortie Rev A : Cinemag CM-96731 (copie du transfo UREI) attaqué en classe A, noyau un peu plus petit
+trafoSortieA(v) = trafo(2.5, 0.15, 0.12, v);
+// Sortie LN : Lundahl LL5402, gros noyau, très propre
+trafoSortieLN(v) = trafo(2.0, 0.22, 0.08, v);
+
+// Écrêtage doux (c : tension d'écrêtage crête)
+doux(c, w) = w / pow(1.0 + pow(abs(w) / c, 6.0), 1.0 / 6.0);
+
+// Ampli de ligne
+// Rev A : classe A à transistor de puissance 2N3053 : harmonique 2 (~0,1 % à +4 dBu), écrêtage asymétrique
+// vers +22 / +24 dBu.
+ligneA(v) = select2(w > 0.0, doux(PKSIN * db2lin(22.5), w), doux(PKSIN * db2lin(24.0), w))
+with { w = v + 1.3e-3 * v * v; };
+// LN : push-pull (BD517 / BD518), très propre, écrêtage vers +26 dBu
+ligneLN(v) = doux(PKSIN * db2lin(26.0), v + 3e-4 * v * v);
+
+GPRE = db2lin(20.0);      // préampli (après le FET)
+GLIGNE = db2lin(25.0);    // ampli de ligne : gain maximal total 45 dB (notice UREI)
+
+// VU-mètre (niveau de sortie en dBu, redressement moyen étalonné en efficace, ~300 ms)
+vuDbu(y) = abs(y) : si.smooth(ba.tau2pole(0.065)) : *(1.1107) : /(0.7746) : lin2db;

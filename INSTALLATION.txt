@@ -1,0 +1,40 @@
+1176LN double (deux canaux, façade 1176LN REV-J) - simulation (VST3)
+====================================================================
+
+INSTALLATION DANS CUBASE (Windows)
+
+1. Fermez Cubase.
+2. Copiez le dossier "1176LN double.vst3" (le dossier entier) dans :
+       C:\Program Files\Common Files\VST3\
+   Windows demandera une autorisation administrateur : acceptez.
+3. Ouvrez Cubase. Le nouveau plugin est détecté au démarrage.
+   S'il n'apparaît pas : Studio > Gestionnaire de plug-ins VST > bouton
+   "Réanalyser tous les plug-ins" (ou relancez Cubase).
+4. Ajoutez l'insert "1176LN double" (catégorie Dynamics, fabricant "Ali") :
+   - sur une piste stéréo : canal 1 = gauche, canal 2 = droite ;
+     DUAL = indépendants, LINK = compression commune (bus stéréo) ;
+   - sur une piste mono : seul le canal 1 sert.
+
+UTILISATION
+
+- Graduations de la façade : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
+  INPUT et OUTPUT de 0 à 10. Réglez à l'oreille dans Cubase, puis recopiez
+  les positions sur l'appareil.
+- INPUT dose la compression, OUTPUT règle le niveau de sortie
+  (OUTPUT ne change pas la compression, comme sur l'appareil).
+- RATIO : 4, 8, 12, 20, SPANK (tous les boutons enfoncés : son écrasé).
+- METER : BYP = canal contourné, GR = réduction de gain,
+  +4 dB = niveau de sortie (0 VU = +4 dBu).
+- IC / XFMR : entrée électronique ou transfo d'entrée (un peu plus rond
+  dans le grave quand on pousse).
+- Double-clic sur un bouton : retour à sa position par défaut.
+- Repères de niveau : 0 dBFS (crête) = +22 dBu, niveau nominal +4 dBu.
+- Aucune latence.
+
+APPLICATION AUTONOME
+
+"1176LN double.exe" permet de voir l'interface sans Cubase.
+
+Si Windows affiche "Windows a protégé votre ordinateur" : cliquez sur
+"Informations complémentaires" puis "Exécuter quand même". Ce message
+apparaît pour tout programme non signé ; il n'indique pas un problème.
