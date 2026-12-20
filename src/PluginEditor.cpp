@@ -62,14 +62,28 @@ void C1176Editor::Knob::paint (juce::Graphics& g)
     const float angle = angleOf (v);
 
     // chiffres de la façade
-    const bool temps = kind == Kind::Attack || kind == Kind::Release;
-    const int n0 = temps ? 1 : 0, n1 = temps ? 7 : 10;
+    const bool temps = c1176::estTemps (kind);
     g.setFont (juce::FontOptions (12.0f, juce::Font::bold));
-    for (int i = n0; i <= n1; ++i)
+    if (kind == Kind::Niveau48)
     {
-        const float a = angleOf (i), sx = std::sin (a), cy = -std::cos (a);
-        g.setColour (textCol);
-        g.drawText (juce::String (i), juce::Rectangle<float> (24, 14).withCentre ({ c.x + sx * (body + 15), c.y + cy * (body + 15) }), juce::Justification::centred);
+        // façade : 48 tout à gauche, 24 au milieu, 0 tout à droite (graduation = 48 - rotation)
+        g.setFont (juce::FontOptions (11.0f, juce::Font::bold));
+        for (int n = 48; n >= 0; n -= 6)
+        {
+            const float a = angleOf (48 - n), sx = std::sin (a), cy = -std::cos (a);
+            g.setColour (textCol);
+            g.drawText (juce::String (n), juce::Rectangle<float> (24, 14).withCentre ({ c.x + sx * (body + 16), c.y + cy * (body + 16) }), juce::Justification::centred);
+        }
+    }
+    else
+    {
+        const int n0 = temps ? 1 : 0, n1 = temps ? 7 : 10;
+        for (int i = n0; i <= n1; ++i)
+        {
+            const float a = angleOf (i), sx = std::sin (a), cy = -std::cos (a);
+            g.setColour (textCol);
+            g.drawText (juce::String (i), juce::Rectangle<float> (24, 14).withCentre ({ c.x + sx * (body + 15), c.y + cy * (body + 15) }), juce::Justification::centred);
+        }
     }
     if (temps)
     {
@@ -219,13 +233,6 @@ C1176Editor::C1176Editor (C1176Processor& p)
         c->output  = makeKnob ("output" + c->suffix, "OUTPUT");
         c->ratio   = makeSel ("ratio" + c->suffix, "RATIO");
         c->meter   = makeSel ("meter" + c->suffix, "METER");
-        if (c1176::deuxCanaux)
-        {
-            c->xfmr = std::make_unique<Switch> ("IC", "XFMR", false);
-            buttonAtts.push_back (std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (state, "xfmr" + c->suffix, *c->xfmr));
-            c->xfmr->setTooltip (u ("IC : entr\xc3\xa9" "e \xc3\xa9" "lectronique \xc2\xb7 XFMR : transfo d'entr\xc3\xa9" "e"));
-            content.addAndMakeVisible (*c->xfmr);
-        }
         canaux.push_back (std::move (c));
     }
     if (c1176::deuxCanaux)
@@ -285,7 +292,6 @@ void C1176Editor::resized()
         c.ratio->setBounds   (gx + 2 * cw, gy + ch + 4, cw, ch);
         c.vuBox = { c.panel.getRight() - 246, c.panel.getY() + 34, 232, 150 };
         c.pkBox = { c.vuBox.getX(), c.vuBox.getBottom() + 12, c.vuBox.getWidth(), 34 };
-        if (c.xfmr) c.xfmr->setBounds (c.vuBox.getCentreX() - 40, c.pkBox.getBottom() + 22, 80, 64);
         x += blockW + margin;
         if (c1176::deuxCanaux && i == 0)
         {
@@ -335,7 +341,7 @@ void C1176Editor::paintContent (juce::Graphics& g)
         {
             g.setColour (dimText);
             g.setFont (juce::FontOptions (11.5f));
-            g.drawFittedText (u ("Transfos : UTC O-12 / Altran (entr\xc3\xa9" "e), Cinemag CM-96731 (sortie)"),
+            g.drawFittedText (u (c1176::mention()),
                               c.pkBox.withY (c.pkBox.getBottom() + 16).withHeight (40), juce::Justification::centredTop, 2);
         }
         if (c1176::deuxCanaux && i == 1 && monoTrack)

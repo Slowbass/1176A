@@ -1,6 +1,6 @@
 // 1176LN double (façade « 1176LN REV-J ») : deux canaux mono dans un boîtier 2U, inverseur DUAL / LINK.
 // Simulation d'après le schéma UREI 1176LN (série « K ») : entrée électronique symétrique (IC, NE5532)
-// ou transfo d'entrée (XFMR, hypothèse : type UTC O-12), FET BF245A en résistance variable, préampli faible bruit,
+// (la façade d'Ali n'a pas d'inverseur IC / XFMR), FET BF245A en résistance variable, préampli faible bruit,
 // bouton OUTPUT, ampli de ligne push-pull (BD517 / BD518), transfo de sortie Lundahl LL5402.
 // Sélecteur METER : BYP (contourné), GR (réduction), +4 dB (niveau de sortie, 0 VU = +4 dBu).
 // Les briques (temps, rapports, transfos) sont dans c1176.lib.
@@ -18,15 +18,13 @@ canal(n) = environment {
   outp = hslider("h:Canal %n/[3]Output", 5, 0, 10, 0.01);
   rat  = nentry("h:Canal %n/[4]Ratio", 0, 0, 4, 1);
   met  = nentry("h:Canal %n/[5]Meter", 1, 0, 2, 1);
-  xf   = checkbox("h:Canal %n/[6]Xfmr");
 
   kA = coefDe(tAttaque(att));
   kR = coefDe(tRelache(rel));
   aFet = 0.08 * select2(rat > 3.5, 1.0, 3.0);
   byp = (met < 0.5) : si.smoo;
-  xfs = xf : si.smoo;
 
-  avant(x) = (v * (1.0 - xfs) + trafoEntree(v) * xfs) * niveau(inp) with { v = x * VREF; };
+  avant(x) = x * VREF * niveau(inp);
   apres(g, v) = fet(aFet, g, v) * GPRE * niveau(outp) * GLIGNE : ligneLN : trafoSortieLN : fi.highpass(1, 2.0);
   cib(v) = cible(rat, abs(v));
   // sortie : y (pleine échelle) avec contournement par BYP

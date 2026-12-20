@@ -1,10 +1,12 @@
-1176LN double (deux canaux, façade 1176LN REV-J) - simulation (VST3)
+1176LN double (deux canaux, façade 1176LN REV-J) et 1176-A (canal A seul,
+recalé sur ses mesures) - simulations (VST3)
 ====================================================================
 
 INSTALLATION DANS CUBASE (Windows)
 
 1. Fermez Cubase.
-2. Copiez le dossier "1176LN double.vst3" (le dossier entier) dans :
+2. Copiez les dossiers "1176LN double.vst3" et "1176-A.vst3" (les dossiers
+   entiers) dans :
        C:\Program Files\Common Files\VST3\
    Windows demandera une autorisation administrateur : acceptez.
 3. Ouvrez Cubase. Le nouveau plugin est détecté au démarrage.
@@ -15,7 +17,15 @@ INSTALLATION DANS CUBASE (Windows)
      DUAL = indépendants, LINK = compression commune (bus stéréo) ;
    - sur une piste mono : seul le canal 1 sert.
 
-UTILISATION
+1176-A (PLUGIN MONO)
+
+- Reproduit le canal A de votre appareil, d'après les mesures du 20/12/2026.
+- INPUT et OUTPUT sont gradués comme la façade : 48 tout à gauche,
+  24 au milieu, 0 tout à droite. Réglage habituel : INPUT 14 (bouton à 14 h),
+  OUTPUT 24 (12 h), ATTACK 4, RELEASE 4, RATIO 8.
+- Sur une piste stéréo, les deux côtés partagent la même compression.
+
+UTILISATION DU 1176LN DOUBLE
 
 - Graduations de la façade : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
   INPUT et OUTPUT de 0 à 10. Réglez à l'oreille dans Cubase, puis recopiez
@@ -25,15 +35,13 @@ UTILISATION
 - RATIO : 4, 8, 12, 20, SPANK (tous les boutons enfoncés : son écrasé).
 - METER : BYP = canal contourné, GR = réduction de gain,
   +4 dB = niveau de sortie (0 VU = +4 dBu).
-- IC / XFMR : entrée électronique ou transfo d'entrée (un peu plus rond
-  dans le grave quand on pousse).
 - Double-clic sur un bouton : retour à sa position par défaut.
 - Repères de niveau : 0 dBFS (crête) = +22 dBu, niveau nominal +4 dBu.
 - Aucune latence.
 
 APPLICATION AUTONOME
 
-"1176LN double.exe" permet de voir l'interface sans Cubase.
+"1176LN double.exe" et "1176-A.exe" permettent de voir l'interface sans Cubase.
 
 Si Windows affiche "Windows a protégé votre ordinateur" : cliquez sur
 "Informations complémentaires" puis "Exécuter quand même". Ce message
