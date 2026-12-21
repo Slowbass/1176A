@@ -1,12 +1,12 @@
-1176LN double (deux canaux, façade 1176LN REV-J) et 1176-A (canal A seul,
-recalé sur ses mesures) - simulations (VST3)
+1176LN double (deux canaux, façade 1176LN REV-J), 1176-A et 1176-B (chaque
+canal seul, recalé sur ses mesures) - simulations (VST3)
 ====================================================================
 
 INSTALLATION DANS CUBASE (Windows)
 
 1. Fermez Cubase.
-2. Copiez les dossiers "1176LN double.vst3" et "1176-A.vst3" (les dossiers
-   entiers) dans :
+2. Copiez les dossiers "1176LN double.vst3", "1176-A.vst3" et "1176-B.vst3"
+   (les dossiers entiers) dans :
        C:\Program Files\Common Files\VST3\
    Windows demandera une autorisation administrateur : acceptez.
 3. Ouvrez Cubase. Le nouveau plugin est détecté au démarrage.
@@ -17,19 +17,25 @@ INSTALLATION DANS CUBASE (Windows)
      DUAL = indépendants, LINK = compression commune (bus stéréo) ;
    - sur une piste mono : seul le canal 1 sert.
 
-1176-A (PLUGIN MONO)
+1176-A ET 1176-B (PLUGINS MONO)
 
-- Reproduit le canal A de votre appareil, d'après les mesures du 20/12/2026.
-- INPUT et OUTPUT sont gradués comme la façade : 48 tout à gauche,
-  24 au milieu, 0 tout à droite. Réglage habituel : INPUT 14 (bouton à 14 h),
-  OUTPUT 24 (12 h), ATTACK 4, RELEASE 4, RATIO 8.
+- Chacun reproduit un canal de votre appareil, d'après les mesures du
+  20/12/2026 (A) et du 21/12/2026 (B). Le 1176LN double utilise les mêmes
+  modèles : canal 1 = A, canal 2 = B.
+- Tous les boutons se lisent en heures, comme vous les notez : de 7 h (tout
+  à gauche) à 17 h (tout à droite), 12 h au milieu. Dans Cubase, on peut
+  taper directement « 14 h 30 ».
+- Réglages par défaut = vos réglages habituels : A = INPUT 14 h, OUTPUT 12 h,
+  ATTACK et RELEASE 12 h, RATIO 8 ; B = INPUT 14 h, OUTPUT 12 h, ATTACK et
+  RELEASE 15 h 20 (position 6), RATIO 4.
+- Canal B : ses boutons 8, 12 et 20 se comportaient mal pendant les mesures ;
+  dans le plugin, ces rapports reprennent ceux du canal A.
 - Sur une piste stéréo, les deux côtés partagent la même compression.
 
 UTILISATION DU 1176LN DOUBLE
 
-- Graduations de la façade : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
-  INPUT et OUTPUT de 0 à 10. Réglez à l'oreille dans Cubase, puis recopiez
-  les positions sur l'appareil.
+- Boutons en heures (7 h à 17 h). Réglez à l'oreille dans Cubase, puis
+  recopiez les positions sur l'appareil.
 - INPUT dose la compression, OUTPUT règle le niveau de sortie
   (OUTPUT ne change pas la compression, comme sur l'appareil).
 - RATIO : 4, 8, 12, 20, SPANK (tous les boutons enfoncés : son écrasé).
@@ -41,7 +47,7 @@ UTILISATION DU 1176LN DOUBLE
 
 APPLICATION AUTONOME
 
-"1176LN double.exe" et "1176-A.exe" permettent de voir l'interface sans Cubase.
+"1176LN double.exe", "1176-A.exe" et "1176-B.exe" permettent de voir l'interface sans Cubase.
 
 Si Windows affiche "Windows a protégé votre ordinateur" : cliquez sur
 "Informations complémentaires" puis "Exécuter quand même". Ce message

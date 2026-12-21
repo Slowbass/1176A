@@ -13,7 +13,7 @@ constexpr bool deuxCanaux = true;
 inline const char* titre()     { return "1176LN"; }
 inline const char* sousTitre() { return "LIMITEUR FET \xc2\xb7 DEUX CANAUX \xc2\xb7 REV-J"; }
 // sélecteur METER -> lecture : BYP (niveau +4 du signal contourné), GR, +4 dB
-inline const char* mention()  { return "Sortie Lundahl LL5402"; }
+inline const char* mention()  { return "Canal 1 = canal A, canal 2 = canal B \xc2\xb7 boutons en heures"; }
 inline int modeMetre (int pos) { return pos == 1 ? 0 : 2; }
 
 inline std::vector<ParamDef> makeParams()
@@ -22,11 +22,13 @@ inline std::vector<ParamDef> makeParams()
     for (int c = 1; c <= 2; ++c)
     {
         const std::string n = std::to_string (c), g = "Canal " + n + "/", s = " " + n;
-        v.push_back ({ "attack" + n,  "Attack" + s,  g + "Attack",  Kind::Attack,  1, 7, 3 });
-        v.push_back ({ "release" + n, "Release" + s, g + "Release", Kind::Release, 1, 7, 7 });
-        v.push_back ({ "input" + n,   "Input" + s,   g + "Input",   Kind::Level,   0, 10, 5 });
-        v.push_back ({ "output" + n,  "Output" + s,  g + "Output",  Kind::Level,   0, 10, 5 });
-        v.push_back ({ "ratio" + n,   "Ratio" + s,   g + "Ratio",   Kind::Choice,  0, 4, 0, { "4:1", "8:1", "12:1", "20:1", "SPANK" } });
+        // canal 1 = canal A, canal 2 = canal B ; réglages par défaut : les réglages habituels d'Ali
+        const bool a = c == 1;
+        v.push_back ({ "attack" + n,  "Attack" + s,  g + "Attack",  a ? Kind::AttackA : Kind::AttackB,   1, 7, a ? 4.0f : 6.0f });
+        v.push_back ({ "release" + n, "Release" + s, g + "Release", a ? Kind::ReleaseA : Kind::ReleaseB, 1, 7, a ? 4.0f : 6.0f });
+        v.push_back ({ "input" + n,   "Input" + s,   g + "Input",   Kind::Niveau,  0, 48, 33.6f });
+        v.push_back ({ "output" + n,  "Output" + s,  g + "Output",  Kind::Niveau,  0, 48, 24 });
+        v.push_back ({ "ratio" + n,   "Ratio" + s,   g + "Ratio",   Kind::Choice,  0, 4, a ? 1.0f : 0.0f, { "4:1", "8:1", "12:1", "20:1", "SPANK" } });
         v.push_back ({ "meter" + n,   "Meter" + s,   g + "Meter",   Kind::Choice,  0, 2, 1, { "BYP", "GR", "+4 dB" } });
     }
     v.push_back ({ "link", "LINK (sinon DUAL)", "Commun/Link", Kind::Toggle, 0, 1, 0 });

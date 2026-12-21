@@ -1,13 +1,17 @@
-# 1176LN double et 1176-A : simulations du 1176 deux canaux d'Ali (VST3)
+# 1176LN double, 1176-A et 1176-B : simulations du 1176 deux canaux d'Ali (VST3)
 
 Simulation du limiteur FET **1176LN** à deux canaux d'Ali (façade « 1176LN REV-J », boîtier 2U).
 Le dépôt produit deux plugins :
 
-- **1176-A** (mono) : le canal A seul, recalé sur les mesures de l'appareil (voir plus bas) ;
-- **1176LN double** (stéréo) : les deux canaux, avec l'inverseur DUAL / LINK et deux VU-mètres (version d'origine,
-  d'après le schéma et la notice). Un plugin **1176-B** suivra après la mesure du canal B.
+- **1176-A** (mono) : le canal A seul, recalé sur ses mesures (voir plus bas) ;
+- **1176-B** (mono) : le canal B seul, recalé sur ses mesures ;
+- **1176LN double** (stéréo) : les deux canaux (canal 1 = A, canal 2 = B), avec l'inverseur DUAL / LINK et deux VU-mètres.
 
-La façade d'Ali n'a pas d'inverseur IC / XFMR : il a été retiré.
+Les modèles des canaux sont dans `dsp/canalA.lib` et `dsp/canalB.lib` ; `dsp/u1176a.dsp`, `dsp/u1176b.dsp` et
+`dsp/u1176ln.dsp` n'y ajoutent que les commandes et les mètres.
+
+La façade d'Ali n'a ni inverseur IC / XFMR (retiré) ni graduations : **tous les boutons s'affichent en heures**, de 7 h
+(tout à gauche) à 17 h (tout à droite), 12 h au milieu. On peut aussi taper « 14 h 30 » dans Cubase.
 Le plugin sert à pré-mixer dans Cubase, puis à reporter les réglages à la main sur l'appareil.
 
 ![interface](docs/interface.png)
@@ -23,8 +27,8 @@ l'interface retirée (-0,67 dB). Code : `dsp/u1176a.dsp` ; outils d'analyse dans
   la prise « habituel » est en 8:1, « ratio 8 » en 12:1, « ratio 12 » en 20:1 et la dernière en 4:1.
 - **Courbe statique** (écart moyen 0,07 dB) : seuils à -24,8 / -22,4 / -21,0 / -19,5 dBFS (4 / 8 / 12 / 20, INPUT à
   14 h) ; rapports effectifs au seuil ≈ 5, 12, 26 et « infini », qui se tassent aux fortes réductions.
-- **INPUT / OUTPUT** gradués 48 (gauche) → 24 → 0 (droite). Mesuré : INPUT de 14 h à fond = +8,5 dB, gain +2,1 dB
-  au réglage habituel. Forme de la loi reprise du Hairball (mesurée) ; loi d'OUTPUT supposée identique au Hairball.
+- **INPUT / OUTPUT** : mesuré, INPUT de 14 h à fond = +8,5 dB, gain +2,1 dB au réglage habituel (14 h / 12 h).
+  Forme de la loi reprise du Hairball (mesurée) ; loi d'OUTPUT supposée identique au Hairball (bouton de 300°).
 - **Temps** : trois parts dans la réduction (rapide, réglée par ATTACK / RELEASE ; moyenne ; lente, qui monte en
   0,6 s et redescend en 2,8 s), la part lente étant d'autant plus forte que le rapport est bas. Le relâchement dépend
   du programme : très court après une note brève, plus long après une compression tenue. Écart typique sur les salves :
@@ -36,6 +40,24 @@ l'interface retirée (-0,67 dB). Code : `dsp/u1176a.dsp` ; outils d'analyse dans
   100 Hz), traîne de relâchement plus courte au RELEASE 7.
 
 ![comparaison](docs/comparaison_1176A_reel_plugin.png)
+
+## 1176-B : canal B recalé sur les mesures du 2026-12-21
+
+![1176-B](docs/interface_1176B.png)
+
+- **Prises utilisables** : « habituel » (4:1, INPUT 14 h, OUTPUT 12 h, ATTACK / RELEASE 6 soit 15 h 20) et
+  « input à fond ». Aux rapports 8, 12 et 20, le canal ne compresse presque pas jusqu'à -12 à -6 dBFS, puis plonge
+  d'un coup de 13 à 15 dB, avec 1,5 à 3 % de distorsion juste avant : faux contact probable des boutons. Ces rapports
+  reprennent donc la forme du canal A, décalée comme le 4:1 (seuils 3,2 dB plus bas que sur A).
+- **4:1** : seuil -27,5 dBFS (INPUT 14 h), genou large (10 dB), écart moyen 0,08 dB. INPUT 14 h → à fond = +9 dB.
+  Gain au réglage habituel +0,2 dB.
+- **Temps** : lois du canal A, relâchement plus rapide aux positions rapides (d'après les passages D), part lente
+  plus courte (monte en 1,2 s, redescend en 0,66 s). Écart typique sur les salves : 0,3 à 0,7 dB.
+- **Couleur** : plus sale que le A. L'harmonique 2 du FET s'ajoute au lieu de s'annuler : 0,46 % vers 7 dB de réduction
+  (au lieu de 0,2 à 0,37 %), et un peu plus d'harmonique 3 dans le grave. Réponse plus pleine dans le grave
+  (-0,6 dB à 20 Hz au lieu de -2 dB), un peu plus douce dans l'extrême aigu (-3,8 dB à 20 kHz).
+
+![comparaison B](docs/comparaison_1176B_reel_plugin.png)
 
 ## Chaîne simulée (par canal)
 
@@ -53,10 +75,10 @@ l'interface retirée (-0,67 dB). Code : `dsp/u1176a.dsp` ; outils d'analyse dans
 
 | Façade | Plugin | Graduations |
 |---|---|---|
-| ATTACK | Attack 1 / 2 | 1 (lent, ≈ 1 ms) à 7 (rapide, ≈ 20 µs) |
-| RELEASE | Release 1 / 2 | 1 (lent, ≈ 1,1 s) à 7 (rapide, ≈ 50 ms) |
-| INPUT | Input 1 / 2 | 0 à 10 (dose la compression) |
-| OUTPUT | Output 1 / 2 | 0 à 10 (niveau de sortie) |
+| ATTACK | Attack 1 / 2 | 7 h (lent) à 17 h (rapide) |
+| RELEASE | Release 1 / 2 | 7 h (lent) à 17 h (rapide) |
+| INPUT | Input 1 / 2 | 7 h à 17 h (dose la compression) |
+| OUTPUT | Output 1 / 2 | 7 h à 17 h (niveau de sortie) |
 | RATIO | Ratio 1 / 2 | 4, 8, 12, 20, SPANK (tous les boutons enfoncés) |
 | METER | Meter 1 / 2 | BYP (canal contourné), GR (réduction), +4 dB (niveau de sortie, 0 VU = +4 dBu) |
 | DUAL / LINK | LINK | DUAL : canal 1 à gauche, canal 2 à droite, indépendants · LINK : les commandes sont reliées (la plus forte l'emporte), pour un bus stéréo |

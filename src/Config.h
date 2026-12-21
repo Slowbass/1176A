@@ -3,6 +3,8 @@
 
 #if defined (VARIANTE_1176A)
  #include "Config1176A.h"
+#elif defined (VARIANTE_1176B)
+ #include "Config1176B.h"
 #else
  #include "ConfigDouble.h"
 #endif

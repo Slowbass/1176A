@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(U1176LN VERSION 0.2.0)
+project(U1176LN VERSION 0.3.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -66,3 +66,4 @@ endfunction()
 
 plugin_1176(U1176LN "1176LN double" L176 fr.ali.u1176ln VARIANTE_DOUBLE)
 plugin_1176(U1176A  "1176-A"        L17A fr.ali.u1176a  VARIANTE_1176A)
+plugin_1176(U1176B  "1176-B"        L17B fr.ali.u1176b  VARIANTE_1176B)
