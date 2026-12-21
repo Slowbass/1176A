@@ -53,7 +53,6 @@ public:
         int meterGr = 0, meterVu = 1, meterPk = 2;
         std::unique_ptr<Knob> attack, release, input, output;
         std::unique_ptr<Selector> ratio, meter;
-        std::unique_ptr<Switch> xfmr;
         juce::Rectangle<int> panel, vuBox, pkBox;
         float needle = 0.0f;                 // position de l'aiguille (0 à 1)
         float pkShown = -60.0f;

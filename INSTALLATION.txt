@@ -1,10 +1,12 @@
-1176LN double (deux canaux, façade 1176LN REV-J) - simulation (VST3)
+1176LN double (deux canaux, façade 1176LN REV-J), 1176-A et 1176-B (chaque
+canal seul, recalé sur ses mesures) - simulations (VST3)
 ====================================================================
 
 INSTALLATION DANS CUBASE (Windows)
 
 1. Fermez Cubase.
-2. Copiez le dossier "1176LN double.vst3" (le dossier entier) dans :
+2. Copiez les dossiers "1176LN double.vst3", "1176-A.vst3" et "1176-B.vst3"
+   (les dossiers entiers) dans :
        C:\Program Files\Common Files\VST3\
    Windows demandera une autorisation administrateur : acceptez.
 3. Ouvrez Cubase. Le nouveau plugin est détecté au démarrage.
@@ -15,25 +17,38 @@ INSTALLATION DANS CUBASE (Windows)
      DUAL = indépendants, LINK = compression commune (bus stéréo) ;
    - sur une piste mono : seul le canal 1 sert.
 
-UTILISATION
+1176-A ET 1176-B (PLUGINS MONO)
 
-- Graduations de la façade : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
-  INPUT et OUTPUT de 0 à 10. Réglez à l'oreille dans Cubase, puis recopiez
-  les positions sur l'appareil.
+- Chacun reproduit un canal de votre appareil, d'après les mesures du
+  20/12/2026 (A) et du 21/12/2026 (B). Le 1176LN double utilise les mêmes
+  modèles : canal 1 = A, canal 2 = B.
+- Graduations d'un 1176 : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
+  INPUT et OUTPUT de 48 (tout à gauche) à 0 (tout à droite), 24 au milieu.
+  Repères : 14 h sur votre appareil = environ 14, 12 h = 24 ;
+  ATTACK / RELEASE 12 h = 4.
+- Réglages par défaut = vos réglages habituels : A = INPUT 14,4 (14 h),
+  OUTPUT 24, ATTACK et RELEASE 4, RATIO 8 ; B = INPUT 14,4, OUTPUT 24,
+  ATTACK et RELEASE 6, RATIO 4.
+- Canal B : ses boutons 8, 12 et 20 se comportaient mal pendant les mesures ;
+  dans le plugin, ces rapports reprennent ceux du canal A.
+- Sur une piste stéréo, les deux côtés partagent la même compression.
+
+UTILISATION DU 1176LN DOUBLE
+
+- Mêmes graduations (1 à 7, 48 à 0). Réglez à l'oreille dans Cubase, puis
+  recopiez les positions sur l'appareil.
 - INPUT dose la compression, OUTPUT règle le niveau de sortie
   (OUTPUT ne change pas la compression, comme sur l'appareil).
 - RATIO : 4, 8, 12, 20, SPANK (tous les boutons enfoncés : son écrasé).
 - METER : BYP = canal contourné, GR = réduction de gain,
   +4 dB = niveau de sortie (0 VU = +4 dBu).
-- IC / XFMR : entrée électronique ou transfo d'entrée (un peu plus rond
-  dans le grave quand on pousse).
 - Double-clic sur un bouton : retour à sa position par défaut.
 - Repères de niveau : 0 dBFS (crête) = +22 dBu, niveau nominal +4 dBu.
 - Aucune latence.
 
 APPLICATION AUTONOME
 
-"1176LN double.exe" permet de voir l'interface sans Cubase.
+"1176LN double.exe", "1176-A.exe" et "1176-B.exe" permettent de voir l'interface sans Cubase.
 
 Si Windows affiche "Windows a protégé votre ordinateur" : cliquez sur
 "Informations complémentaires" puis "Exécuter quand même". Ce message
