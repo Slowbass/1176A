@@ -1,7 +1,7 @@
 // Valeurs affichées dans Cubase et sur l'interface.
-// La façade du 1176LN double d'Ali n'a pas de graduations : chaque bouton se lit en heures,
-// de 7 h (tout à gauche) à 17 h (tout à droite), 12 h au milieu.
-// Valeurs internes (automation) : ATTACK / RELEASE de 1 à 7, INPUT / OUTPUT (rotation) de 0 à 48.
+// Graduations d'un 1176 : ATTACK / RELEASE de 1 (lent, à gauche) à 7 (rapide, à droite) ;
+// INPUT / OUTPUT gradués 48 (tout à gauche, minimum) ... 24 (milieu) ... 0 (tout à droite, maximum).
+// Valeurs internes (automation) : ATTACK / RELEASE de 1 à 7, INPUT / OUTPUT = rotation de 0 à 48 (graduation = 48 - rotation).
 #pragma once
 
 #include <juce_core/juce_core.h>
@@ -55,21 +55,13 @@ inline double tempsSec (Kind k, double v)
     }
 }
 
-// valeur interne <-> heure (7 à 17)
-inline double heureDe (Kind k, double v)  { return estTemps (k) ? 7.0 + (clampd (1, 7, v) - 1.0) * 10.0 / 6.0 : 7.0 + clampd (0, 48, v) * 10.0 / 48.0; }
-inline double valeurDe (Kind k, double h) { h = clampd (7, 17, h); return estTemps (k) ? 1.0 + (h - 7.0) * 6.0 / 10.0 : (h - 7.0) * 48.0 / 10.0; }
-
-// « 14 h », « 13 h 30 » (arrondi à 5 minutes)
-inline juce::String texteHeure (double h)
-{
-    const int m = (int) std::round (h * 12.0) * 5;
-    const int hh = m / 60, mm = m % 60;
-    return juce::String (hh) + " h" + (mm != 0 ? " " + juce::String (mm).paddedLeft ('0', 2) : juce::String());
-}
+// graduation lue sur la façade pour INPUT / OUTPUT
+inline double graduation (double rotation) { return 48.0 - clampd (0, 48, rotation); }
 
 inline juce::String formatValue (Kind k, float v)
 {
-    const juce::String pos = texteHeure (heureDe (k, v));
+    if (k == Kind::Niveau) return juce::String (graduation (v), 1).replaceCharacter ('.', ',');
+    const juce::String pos = juce::String (v, 1).replaceCharacter ('.', ',');
     if (! estTemps (k)) return pos;
     const double t = tempsSec (k, v);
     juce::String txt;
@@ -80,14 +72,11 @@ inline juce::String formatValue (Kind k, float v)
     return pos + juce::String::fromUTF8 (" (\xe2\x89\x88 ") + txt + ")";
 }
 
-// accepte « 14 », « 14 h », « 14 h 30 », « 14,5 »
 inline float parseValue (Kind k, const juce::String& t)
 {
-    const auto s = t.upToFirstOccurrenceOf ("(", false, false).trim();
-    double h = s.upToFirstOccurrenceOf ("h", false, true).retainCharacters ("0123456789.,").replaceCharacter (',', '.').getDoubleValue();
-    if (s.containsIgnoreCase ("h"))
-        h += s.fromFirstOccurrenceOf ("h", false, true).retainCharacters ("0123456789").getDoubleValue() / 60.0;
-    return (float) valeurDe (k, h);
+    const double x = t.upToFirstOccurrenceOf ("(", false, false)
+                      .retainCharacters ("0123456789.,").replaceCharacter (',', '.').getDoubleValue();
+    return (float) (k == Kind::Niveau ? graduation (x) : x);
 }
 
 } // namespace c1176

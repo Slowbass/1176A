@@ -13,7 +13,7 @@ constexpr bool deuxCanaux = false;
 inline const char* titre()     { return "1176-A"; }
 inline const char* sousTitre() { return "LIMITEUR FET \xc2\xb7 CANAL A \xc2\xb7 REV-J"; }
 // sélecteur METER -> lecture : BYP (niveau +4 du signal contourné), GR, +4 dB
-inline const char* mention()  { return "Recal\xc3\xa9 sur les mesures du canal A (20/12/2026) \xc2\xb7 boutons en heures"; }
+inline const char* mention()  { return "Recal\xc3\xa9 sur les mesures du canal A (20/12/2026)"; }
 inline int modeMetre (int pos) { return pos == 1 ? 0 : 2; }
 
 inline std::vector<ParamDef> makeParams()

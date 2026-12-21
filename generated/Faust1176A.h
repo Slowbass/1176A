@@ -1,9 +1,9 @@
 /* ------------------------------------------------------------
 author: "Ali (simulation Claude)"
 name: "1176-A"
-version: "0.3.0"
+version: "0.3.1"
 Code generated with Faust 2.94.1 (https://faust.grame.fr)
-Compilation options: -a /tmp/tmp.dzniKr3whi -lang cpp -fpga-mem-th 4 -ct 1 -cn Faust1176A -scn FaustBase -es 1 -mcd 16 -mdd 1024 -mdy 33 -double -ftz 0
+Compilation options: -a /tmp/tmp.CCFy0ArVTN -lang cpp -fpga-mem-th 4 -ct 1 -cn Faust1176A -scn FaustBase -es 1 -mcd 16 -mdd 1024 -mdy 33 -double -ftz 0
 ------------------------------------------------------------ */
 
 #ifndef  __Faust1176A_H__
@@ -166,7 +166,7 @@ class Faust1176A : public FaustBase {
 		m->declare("basics.lib/peakholder:copyright", "Copyright (C) 2022 Dario Sanfilippo <sanfilippo.dario@gmail.com>");
 		m->declare("basics.lib/peakholder:license", "LicenseRef-STK-4.3");
 		m->declare("basics.lib/version", "1.23.9");
-		m->declare("compile_options", "-a /tmp/tmp.dzniKr3whi -lang cpp -fpga-mem-th 4 -ct 1 -cn Faust1176A -scn FaustBase -es 1 -mcd 16 -mdd 1024 -mdy 33 -double -ftz 0");
+		m->declare("compile_options", "-a /tmp/tmp.CCFy0ArVTN -lang cpp -fpga-mem-th 4 -ct 1 -cn Faust1176A -scn FaustBase -es 1 -mcd 16 -mdd 1024 -mdy 33 -double -ftz 0");
 		m->declare("filename", "u1176a.dsp");
 		m->declare("filters.lib/_tanhalf:author", "Julius O. Smith III");
 		m->declare("filters.lib/_tanhalf:license", "MIT");
@@ -194,7 +194,7 @@ class Faust1176A : public FaustBase {
 		m->declare("platform.lib/version", "1.3.2");
 		m->declare("signals.lib/name", "Faust Routing Library");
 		m->declare("signals.lib/version", "1.8.2");
-		m->declare("version", "0.3.0");
+		m->declare("version", "0.3.1");
 	}
 
 	virtual int getNumInputs() {

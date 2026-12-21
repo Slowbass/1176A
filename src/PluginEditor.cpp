@@ -63,13 +63,26 @@ void C1176Editor::Knob::paint (juce::Graphics& g)
 
     // chiffres de la façade
     const bool temps = c1176::estTemps (kind);
-    // façade sans graduations : repères en heures, de 7 h (tout à gauche) à 17 h (tout à droite)
-    g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
-    for (int h = 7; h <= 17; ++h)
+    g.setFont (juce::FontOptions (11.0f, juce::Font::bold));
+    if (temps)
     {
-        const float a = angleOf (c1176::valeurDe (kind, h)), sx = std::sin (a), cy = -std::cos (a);
-        g.setColour (h == 12 ? accent : textCol);
-        g.drawText (juce::String (h), juce::Rectangle<float> (22, 13).withCentre ({ c.x + sx * (body + 15), c.y + cy * (body + 15) }), juce::Justification::centred);
+        // ATTACK / RELEASE : 1 (lent) à 7 (rapide)
+        for (int i = 1; i <= 7; ++i)
+        {
+            const float a = angleOf (i), sx = std::sin (a), cy = -std::cos (a);
+            g.setColour (textCol);
+            g.drawText (juce::String (i), juce::Rectangle<float> (24, 14).withCentre ({ c.x + sx * (body + 15), c.y + cy * (body + 15) }), juce::Justification::centred);
+        }
+    }
+    else
+    {
+        // INPUT / OUTPUT : 48 tout à gauche, 24 au milieu, 0 tout à droite (graduation = 48 - rotation)
+        for (int n = 48; n >= 0; n -= 6)
+        {
+            const float a = angleOf (48 - n), sx = std::sin (a), cy = -std::cos (a);
+            g.setColour (textCol);
+            g.drawText (juce::String (n), juce::Rectangle<float> (24, 14).withCentre ({ c.x + sx * (body + 16), c.y + cy * (body + 16) }), juce::Justification::centred);
+        }
     }
     if (temps)
     {

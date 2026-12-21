@@ -1,13 +1,13 @@
 // 1176-B : canal B du 1176LN double d'Ali (façade « 1176LN REV-J »), en plugin mono.
 // Le modèle du canal (recalé sur ses mesures) est dans canalB.lib ; ici, les commandes et les mètres.
-// La façade d'Ali n'a ni inverseur IC / XFMR ni graduations : les boutons se lisent en heures (7 h à 17 h).
+// La façade d'Ali n'a ni inverseur IC / XFMR : retiré. Graduations d'un 1176 : ATTACK / RELEASE 1 à 7, INPUT / OUTPUT 48 (gauche) → 0 (droite).
 
 declare name "1176-B";
 declare author "Ali (simulation Claude)";
-declare version "0.3.0";
+declare version "0.3.1";
 import("c1176.lib");
 
-// Commandes (valeurs internes ; l'interface les affiche en heures).
+// Commandes (valeurs internes ; INPUT / OUTPUT = rotation 0-48, graduation affichée = 48 - rotation).
 // ATTACK / RELEASE : 1 (7 h) à 7 (17 h) ; INPUT / OUTPUT : rotation 0 (7 h) à 48 (17 h).
 attP = hslider("h:Façade/[0]Attack", 6, 1, 7, 0.01);
 relP = hslider("h:Façade/[1]Release", 6, 1, 7, 0.01);

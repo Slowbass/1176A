@@ -22,19 +22,20 @@ INSTALLATION DANS CUBASE (Windows)
 - Chacun reproduit un canal de votre appareil, d'après les mesures du
   20/12/2026 (A) et du 21/12/2026 (B). Le 1176LN double utilise les mêmes
   modèles : canal 1 = A, canal 2 = B.
-- Tous les boutons se lisent en heures, comme vous les notez : de 7 h (tout
-  à gauche) à 17 h (tout à droite), 12 h au milieu. Dans Cubase, on peut
-  taper directement « 14 h 30 ».
-- Réglages par défaut = vos réglages habituels : A = INPUT 14 h, OUTPUT 12 h,
-  ATTACK et RELEASE 12 h, RATIO 8 ; B = INPUT 14 h, OUTPUT 12 h, ATTACK et
-  RELEASE 15 h 20 (position 6), RATIO 4.
+- Graduations d'un 1176 : ATTACK et RELEASE de 1 (lent) à 7 (rapide),
+  INPUT et OUTPUT de 48 (tout à gauche) à 0 (tout à droite), 24 au milieu.
+  Repères : 14 h sur votre appareil = environ 14, 12 h = 24 ;
+  ATTACK / RELEASE 12 h = 4.
+- Réglages par défaut = vos réglages habituels : A = INPUT 14,4 (14 h),
+  OUTPUT 24, ATTACK et RELEASE 4, RATIO 8 ; B = INPUT 14,4, OUTPUT 24,
+  ATTACK et RELEASE 6, RATIO 4.
 - Canal B : ses boutons 8, 12 et 20 se comportaient mal pendant les mesures ;
   dans le plugin, ces rapports reprennent ceux du canal A.
 - Sur une piste stéréo, les deux côtés partagent la même compression.
 
 UTILISATION DU 1176LN DOUBLE
 
-- Boutons en heures (7 h à 17 h). Réglez à l'oreille dans Cubase, puis
+- Mêmes graduations (1 à 7, 48 à 0). Réglez à l'oreille dans Cubase, puis
   recopiez les positions sur l'appareil.
 - INPUT dose la compression, OUTPUT règle le niveau de sortie
   (OUTPUT ne change pas la compression, comme sur l'appareil).

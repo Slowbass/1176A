@@ -1,16 +1,16 @@
 // 1176LN double (façade « 1176LN REV-J ») : les deux canaux d'Ali dans un même plugin, inverseur DUAL / LINK.
 // Canal 1 = canal A (canalA.lib), canal 2 = canal B (canalB.lib), chacun recalé sur ses propres mesures.
 // Sélecteur METER : BYP (contourné), GR (réduction), +4 dB (niveau de sortie, 0 VU = +4 dBu).
-// La façade d'Ali n'a ni inverseur IC / XFMR ni graduations : les boutons se lisent en heures (7 h à 17 h).
+// La façade d'Ali n'a ni inverseur IC / XFMR : retiré. Graduations d'un 1176 : ATTACK / RELEASE 1 à 7, INPUT / OUTPUT 48 (gauche) → 0 (droite).
 
 declare name "1176LN double";
 declare author "Ali (simulation Claude)";
-declare version "0.3.0";
+declare version "0.3.1";
 import("c1176.lib");
 
 lien = checkbox("h:Commun/[0]Link");
 
-// Commandes d'un canal (valeurs internes ; l'interface les affiche en heures).
+// Commandes d'un canal (valeurs internes ; INPUT / OUTPUT = rotation 0-48, graduation affichée = 48 - rotation).
 // Réglages par défaut : les réglages habituels d'Ali sur chaque canal.
 cmd(n, att0, rel0, rat0) = environment {
   att  = hslider("h:Canal %n/[0]Attack", att0, 1, 7, 0.01);

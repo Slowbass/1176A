@@ -10,8 +10,9 @@ Le dépôt produit deux plugins :
 Les modèles des canaux sont dans `dsp/canalA.lib` et `dsp/canalB.lib` ; `dsp/u1176a.dsp`, `dsp/u1176b.dsp` et
 `dsp/u1176ln.dsp` n'y ajoutent que les commandes et les mètres.
 
-La façade d'Ali n'a ni inverseur IC / XFMR (retiré) ni graduations : **tous les boutons s'affichent en heures**, de 7 h
-(tout à gauche) à 17 h (tout à droite), 12 h au milieu. On peut aussi taper « 14 h 30 » dans Cubase.
+La façade d'Ali n'a pas d'inverseur IC / XFMR (retiré). Les boutons portent les graduations d'un 1176 :
+**ATTACK / RELEASE de 1 à 7**, **INPUT / OUTPUT de 48 (tout à gauche) à 0 (tout à droite)**, 24 au milieu.
+Repères : 14 h sur l'appareil ≈ 14 sur INPUT / OUTPUT, 12 h = 24 ; ATTACK / RELEASE 12 h = 4.
 Le plugin sert à pré-mixer dans Cubase, puis à reporter les réglages à la main sur l'appareil.
 
 ![interface](docs/interface.png)
@@ -75,10 +76,10 @@ l'interface retirée (-0,67 dB). Code : `dsp/u1176a.dsp` ; outils d'analyse dans
 
 | Façade | Plugin | Graduations |
 |---|---|---|
-| ATTACK | Attack 1 / 2 | 7 h (lent) à 17 h (rapide) |
-| RELEASE | Release 1 / 2 | 7 h (lent) à 17 h (rapide) |
-| INPUT | Input 1 / 2 | 7 h à 17 h (dose la compression) |
-| OUTPUT | Output 1 / 2 | 7 h à 17 h (niveau de sortie) |
+| ATTACK | Attack 1 / 2 | 1 (lent) à 7 (rapide) |
+| RELEASE | Release 1 / 2 | 1 (lent) à 7 (rapide) |
+| INPUT | Input 1 / 2 | 48 à 0 (dose la compression) |
+| OUTPUT | Output 1 / 2 | 48 à 0 (niveau de sortie) |
 | RATIO | Ratio 1 / 2 | 4, 8, 12, 20, SPANK (tous les boutons enfoncés) |
 | METER | Meter 1 / 2 | BYP (canal contourné), GR (réduction), +4 dB (niveau de sortie, 0 VU = +4 dBu) |
 | DUAL / LINK | LINK | DUAL : canal 1 à gauche, canal 2 à droite, indépendants · LINK : les commandes sont reliées (la plus forte l'emporte), pour un bus stéréo |
